@@ -12,7 +12,7 @@ const Home = () => (
     <div className="absolute inset-0 opacity-40 [background-image:radial-gradient(circle_at_20%_20%,rgba(62,207,207,0.25),transparent_35%),radial-gradient(circle_at_80%_10%,rgba(227,106,63,0.18),transparent_30%)]" />
 
     <div className="relative mx-auto flex min-h-screen max-w-6xl flex-col justify-center px-5 pb-20 pt-28 md:px-8">
-      <h1 className="animate-fadeUp font-display text-5xl font-extrabold leading-[1.05] tracking-tight text-white opacity-0 [animation-delay:120ms] sm:text-6xl md:text-7xl lg:text-[5.5rem]">
+      <h1 className="animate-fadeUp font-sans text-5xl font-extrabold leading-[1.05] tracking-tight text-white opacity-0 [animation-delay:120ms] sm:text-6xl md:text-7xl lg:text-[5.5rem]">
         {profile.name}
       </h1>
 

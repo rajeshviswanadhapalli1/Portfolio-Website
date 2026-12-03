@@ -31,7 +31,7 @@ const Navbar = () => {
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 md:px-8">
         <a
           href="#home"
-          className={`font-display text-lg font-extrabold tracking-tight md:text-xl ${
+          className={`font-sans text-lg font-extrabold tracking-tight md:text-xl ${
             scrolled ? "text-ink-900" : "text-white"
           }`}
         >

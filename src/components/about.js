@@ -38,13 +38,15 @@ const About = () => {
         </div>
 
         <div className="order-1 md:order-2">
-          <div className="relative mx-auto max-w-md">
-            <div className="absolute -inset-3 -z-10 rotate-2 rounded-[1.5rem] bg-gradient-to-br from-tide-500/30 via-mist-100 to-ember-500/20" />
-            <img
-              src={professionalImage}
-              alt={profile.name}
-              className="aspect-[4/5] w-full rounded-[1.25rem] object-cover shadow-lift"
-            />
+          <div className="relative mx-auto w-full max-w-xl">
+            <div className="absolute -inset-3 -z-10 rotate-1 rounded-[1.5rem] bg-gradient-to-br from-tide-500/30 via-mist-100 to-ember-500/20" />
+            <div className="overflow-hidden rounded-[1.25rem] bg-[#dceef7] shadow-lift">
+              <img
+                src={professionalImage}
+                alt={profile.name}
+                className="h-auto w-full object-contain"
+              />
+            </div>
           </div>
         </div>
       </div>
