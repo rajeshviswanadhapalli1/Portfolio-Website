@@ -64,7 +64,7 @@ export const projects = [
       },
       {
         label: "Google Play",
-        href: "https://play.google.com/store/search?q=Carelink&c=apps",
+        href: "https://play.google.com/store/apps/details?id=international.carelink.app",
       },
     ],
     accent: "from-tide-500/20 to-ink-800/10",
