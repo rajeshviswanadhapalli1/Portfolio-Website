@@ -1,31 +1,55 @@
-import professionalImage from '../assets/images/aboutus.jpeg'; // Adjust the path to your image
+import professionalImage from "../assets/images/aboutus.jpeg";
+import { education, profile } from "../data/portfolio";
+import useReveal from "../hooks/useReveal";
 
-const About = () => (
-  <section
-    id="about"
-    className="h-screen bg-gray-100 text-gray-800 flex flex-col md:flex-row items-center justify-center px-8"
-  >
-    {/* Left Section: Text */}
-    <div className="md:w-1/2 text-center md:text-left">
-      <h2 className="text-4xl font-bold mb-4">About Me</h2>
-      <p className="text-lg leading-relaxed max-w-lg">
-        I’m a passionate and dedicated web developer with experience in building 
-        responsive, user-friendly websites and applications. I specialize in 
-        React.js, JavaScript, and Tailwind CSS, creating intuitive and 
-        aesthetically pleasing user interfaces. My goal is to turn ideas into 
-        impactful digital solutions. Let's work together to bring your vision to life!
-      </p>
-    </div>
+const About = () => {
+  const { ref, visible } = useReveal();
 
-    {/* Right Section: Image */}
-    <div className="md:w-1/2 flex justify-center mt-8 md:mt-0">
-      <img 
-        src={professionalImage} 
-        alt="Professional" 
-        className="rounded-lg shadow-lg w-80 h-auto object-cover"
-      />
-    </div>
-  </section>
-);
+  return (
+    <section id="about" className="relative overflow-hidden bg-mist-50 py-24 md:py-32">
+      <div className="pointer-events-none absolute -right-24 top-10 h-72 w-72 rounded-full bg-tide-400/15 blur-3xl" />
+      <div
+        ref={ref}
+        className={`mx-auto grid max-w-6xl items-center gap-12 px-5 md:grid-cols-2 md:gap-16 md:px-8 ${
+          visible ? "reveal-visible" : "reveal"
+        }`}
+      >
+        <div className="order-2 md:order-1">
+          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-tide-600">
+            About
+          </p>
+          <h2 className="font-display text-4xl font-bold tracking-tight text-ink-900 md:text-5xl">
+            Turning complex product ideas into polished digital experiences
+          </h2>
+          <p className="mt-6 text-base leading-relaxed text-ink-700 md:text-lg">
+            {profile.summary}
+          </p>
+          <ul className="mt-8 space-y-3">
+            {profile.highlights.map((item) => (
+              <li key={item} className="flex gap-3 text-ink-800">
+                <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-tide-500" />
+                <span className="leading-relaxed">{item}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-8 text-sm font-medium text-ink-600">
+            {education.degree} · {education.school} · {education.year}
+          </p>
+        </div>
+
+        <div className="order-1 md:order-2">
+          <div className="relative mx-auto max-w-md">
+            <div className="absolute -inset-3 -z-10 rotate-2 rounded-[1.5rem] bg-gradient-to-br from-tide-500/30 via-mist-100 to-ember-500/20" />
+            <img
+              src={professionalImage}
+              alt={profile.name}
+              className="aspect-[4/5] w-full rounded-[1.25rem] object-cover shadow-lift"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
 
 export default About;
